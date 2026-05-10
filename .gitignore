@@ -33,7 +33,8 @@ CLAUDE.md
 # ── Project tracking & reports ───────────────────────────────────────────────
 progress.md
 architecture.md
-*.pdf
+template.md
+
 *.tex
 *.aux
 *.log
