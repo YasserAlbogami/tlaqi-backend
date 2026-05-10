@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tlaqi — تلاق</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <svg class="logo-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="21" rx="18" ry="19" fill="#C04A0A"/>
+        <g fill="#1C2B3A" stroke="#1C2B3A">
+          <circle cx="20" cy="13" r="1.8"/>
+          <rect x="18.8" y="14.5" width="2.4" height="15" rx="1.2"/>
+          <circle cx="20" cy="31" r="2.2"/>
+          <line x1="20" y1="19" x2="11.5" y2="14.5" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="10.5" cy="14" r="2"/>
+          <line x1="20" y1="19" x2="28.5" y2="14.5" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="29.5" cy="14" r="2"/>
+          <line x1="20" y1="22" x2="12.5" y2="19" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="11.5" cy="18.5" r="2"/>
+          <line x1="20" y1="22" x2="27.5" y2="19" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="28.5" cy="18.5" r="2"/>
+        </g>
+      </svg>
+      <span style="font-size:1.3rem;font-weight:800;color:#1C2B3A;letter-spacing:0.06em;">TLAQI</span>
+    </a>
+
+    <div class="navbar-links">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+      </div>
+      <div id="nav-auth-links">
+        <a href="login.html" class="btn btn-outline" data-en="Login" data-ar="تسجيل الدخول">Login</a>
+        <a href="register.html" class="btn btn-primary" data-en="Register" data-ar="إنشاء حساب">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <svg class="hero-icon" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="45" cy="47" rx="42" ry="43" fill="#C04A0A"/>
+      <g fill="#1C2B3A" stroke="#1C2B3A">
+        <circle cx="45" cy="27" r="4"/>
+        <rect x="42.5" y="31" width="5" height="30" rx="2.5"/>
+        <circle cx="45" cy="64" r="5"/>
+        <line x1="45" y1="40" x2="25" y2="29" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="23" cy="28" r="4.5"/>
+        <line x1="45" y1="40" x2="65" y2="29" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="67" cy="28" r="4.5"/>
+        <line x1="45" y1="47" x2="27" y2="39" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="25" cy="38" r="4.5"/>
+        <line x1="45" y1="47" x2="63" y2="39" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="65" cy="38" r="4.5"/>
+      </g>
+    </svg>
+
+    <h1 class="hero-title">
+      <span data-en="Where Innovation" data-ar="حيث يلتقي">Where Innovation</span><br>
+      <span data-en="Meets Opportunity" data-ar="الإبداع بالفرصة" style="color:var(--orange);">Meets Opportunity</span>
+    </h1>
+    <p class="hero-subtitle" data-en="Tlaqi is Saudi Arabia's national platform connecting innovators with universities, companies, and incubators through hackathons and tech competitions." data-ar="تلاق هي المنصة الوطنية السعودية التي تربط العقول المبتكرة بالجامعات والشركات والحاضنات من خلال الهاكاثونات والمسابقات التقنية.">
+      Tlaqi is Saudi Arabia's national platform connecting innovators with universities, companies, and incubators through hackathons and tech competitions.
+    </p>
+
+    <div class="hero-actions" id="hero-actions">
+      <a href="register.html" class="btn btn-primary" style="padding:0.75rem 2rem;font-size:1rem;" data-en="Get your TlaqI ID" data-ar="احصل على هويتك الرقمية">Get your TlaqI ID</a>
+      <a href="login.html" class="btn btn-outline" style="padding:0.75rem 2rem;font-size:1rem;" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+    </div>
+  </section>
+
+  <script src="js/auth.js"></script>
+  <script>
+    initLang();
+
+    // If already logged in, show dashboard link
+    if (isLoggedIn()) {
+      document.getElementById('nav-auth-links').innerHTML =
+        `<a href="dashboard.html" class="btn btn-primary" data-en="My Profile" data-ar="ملفي الشخصي">My Profile</a>
+         <button class="btn btn-ghost" onclick="logout()" data-en="Logout" data-ar="تسجيل الخروج">Logout</button>`;
+      document.getElementById('hero-actions').innerHTML =
+        `<a href="dashboard.html" class="btn btn-primary" style="padding:0.75rem 2rem;font-size:1rem;" data-en="Go to Dashboard" data-ar="لوحة التحكم">Go to Dashboard</a>`;
+      // Re-apply language to newly injected elements
+      const lang = localStorage.getItem('tlaqi_lang') || 'en';
+      setLang(lang);
+    }
+  </script>
+</body>
+</html>

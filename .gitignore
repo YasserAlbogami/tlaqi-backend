@@ -1,0 +1,50 @@
+# ── Secrets & environment ──────────────────────────────────────────────────
+.env
+.env.*
+
+# ── Python runtime ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+
+# ── uv package manager (keep requirements.txt) ──────────────────────────────
+uv.lock
+.python-version
+
+# ── Django ───────────────────────────────────────────────────────────────────
+db.sqlite3
+media/
+staticfiles/
+*.log
+
+# ── Claude AI tooling ────────────────────────────────────────────────────────
+CLAUDE.md
+.claude/
+.mcp.json
+
+# ── Project tracking & reports ───────────────────────────────────────────────
+progress.md
+architecture.md
+*.pdf
+*.tex
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+
+# ── OS & editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

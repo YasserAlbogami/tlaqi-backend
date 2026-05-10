@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Tlaqi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <svg width="44" height="44" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="20" cy="21" rx="18" ry="19" fill="#C04A0A"/>
+        <g fill="#1C2B3A" stroke="#1C2B3A">
+          <circle cx="20" cy="13" r="1.8"/>
+          <rect x="18.8" y="14.5" width="2.4" height="15" rx="1.2"/>
+          <circle cx="20" cy="31" r="2.2"/>
+          <line x1="20" y1="19" x2="11.5" y2="14.5" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="10.5" cy="14" r="2"/>
+          <line x1="20" y1="19" x2="28.5" y2="14.5" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="29.5" cy="14" r="2"/>
+          <line x1="20" y1="22" x2="12.5" y2="19" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="11.5" cy="18.5" r="2"/>
+          <line x1="20" y1="22" x2="27.5" y2="19" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="28.5" cy="18.5" r="2"/>
+        </g>
+      </svg>
+      <span style="font-size:1.3rem;font-weight:800;color:#1C2B3A;letter-spacing:0.06em;">TLAQI</span>
+    </div>
+
+    <h1 data-en="Welcome back" data-ar="مرحباً بعودتك">Welcome back</h1>
+    <p class="subtitle" data-en="Sign in to your Tlaqi account" data-ar="سجّل دخولك إلى حسابك في تلاق">Sign in to your Tlaqi account</p>
+
+    <!-- Language toggle -->
+    <div style="display:flex;justify-content:center;margin-bottom:1.5rem;">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+      </div>
+    </div>
+
+    <div class="alert alert-error" id="login-error"></div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label data-en="Email" data-ar="البريد الإلكتروني">Email</label>
+        <input
+          type="email"
+          id="email"
+          required
+          data-ph-en="you@example.com"
+          data-ph-ar="بريدك@مثال.com"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label data-en="Password" data-ar="كلمة المرور">Password</label>
+        <input
+          type="password"
+          id="password"
+          required
+          data-ph-en="Your password"
+          data-ph-ar="كلمة المرور"
+          placeholder="Your password"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+        <span data-en="Sign in" data-ar="تسجيل الدخول">Sign in</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span data-en="Don't have an account?" data-ar="ليس لديك حساب؟">Don't have an account?</span>
+      <a href="register.html" data-en="Register" data-ar="إنشاء حساب">Register</a>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    initLang();
+
+    if (isLoggedIn()) window.location.href = 'dashboard.html';
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      hideAlert('login-error');
+
+      const btn = document.getElementById('login-btn');
+      btn.innerHTML = '<span class="spinner"></span>';
+      btn.disabled = true;
+
+      const result = await login(
+        document.getElementById('email').value,
+        document.getElementById('password').value
+      );
+
+      if (result.ok) {
+        window.location.href = 'dashboard.html';
+      } else {
+        showAlert('login-error', formatErrors(result.errors));
+        btn.innerHTML = `<span data-en="Sign in" data-ar="تسجيل الدخول">Sign in</span>`;
+        btn.disabled = false;
+        const lang = localStorage.getItem('tlaqi_lang') || 'en';
+        setLang(lang);
+      }
+    }
+  </script>
+</body>
+</html>
